@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>符芳广 · 个人介绍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* 头部 + 语言切换 */
+        .header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e9eef3;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+            background: #f0f2f5;
+            padding: 0.25rem;
+            border-radius: 2rem;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 0.45rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #334155;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #0f2b3d;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 主要内容 */
+        .content {
+            padding: 2rem;
+        }
+
+        /* 基本信息卡片 */
+        .profile-card {
+            background: #fafcff;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid #eef2f8;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(145deg, #1e3c72, #2a5298);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 10px 18px -8px rgba(30, 60, 114, 0.3);
+        }
+
+        .info h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+            color: #0a2540;
+        }
+
+        .school {
+            font-weight: 500;
+            color: #2c6e9e;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .contact-detail span i {
+            width: 1.3rem;
+            color: #2c6e9e;
+        }
+
+        /* 通用section */
+        .section {
+            margin-bottom: 2.2rem;
+        }
+
+        .section-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-left: 4px solid #2c6e9e;
+            padding-left: 1rem;
+        }
+
+        .section-title i {
+            color: #2c6e9e;
+            font-size: 1.3rem;
+        }
+
+        /* 教育经历块 */
+        .edu-card {
+            background: #fefefe;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #eef2f8;
+            transition: 0.1s;
+        }
+
+        .edu-degree {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-major {
+            color: #2c6e9e;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-desc {
+            margin: 0.5rem 0 0.3rem;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .badge-light {
+            display: inline-block;
+            background: #eef2fa;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            color: #1e4a76;
+            margin-top: 0.5rem;
+        }
+
+        /* 技能网格 */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-item {
+            background: #eef2ff;
+            padding: 0.55rem 1.3rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e3a5f;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .skill-item i {
+            font-size: 0.85rem;
+            color: #2c6e9e;
+        }
+
+        /* 底部更新 */
+        .footer-note {
+            margin-top: 2rem;
+            text-align: right;
+            font-size: 0.75rem;
+            color: #6c86a3;
+            border-top: 1px solid #e9edf2;
+            padding-top: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        @media (max-width: 640px) {
+            .content {
+                padding: 1.3rem;
+            }
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-detail {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo"><i class="fas fa-chart-line"></i> 符芳广 · 个人主页</div>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="zh">中文</button>
+            <button class="lang-btn" data-lang="en">English</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- 基本信息区域 -->
+        <div class="profile-card">
+            <div class="avatar">符</div>
+            <div class="info">
+                <h1 id="fullName">符芳广</h1>
+                <div class="school" id="universityInfo">
+                    <i class="fas fa-university"></i> <span id="schoolName">华东政法大学</span> · <span id="majorName">经济学</span>
+                </div>
+                <div class="contact-detail">
+                    <span><i class="fas fa-envelope"></i> <span id="contactEmail">chicnumberone@qq.com</span></span>
+                    <span><i class="fas fa-map-marker-alt"></i> <span id="location">中国 · 上海</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 教育经历 -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                <span id="eduTitle">教育经历</span>
+            </div>
+            <div class="edu-card">
+                <div class="edu-degree" id="eduDegree">华东政法大学 · 本科</div>
+                <div class="edu-major" id="researchField">研究方向：经济现象及促进措施</div>
+                <div class="edu-desc" id="careerTarget">职业方向：金融分析师</div>
+                <div class="badge-light" id="eduPeriod"><i class="far fa-calendar-alt"></i> 2022 — 2026</div>
+            </div>
+        </div>
+
+        <!-- 技能板块 -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-cogs"></i>
+                <span id="skillsTitle">技能证书</span>
+            </div>
+            <div class="skills-grid" id="skillsList">
+                <!-- 动态渲染或静态，为了中英切换使用js动态填充 -->
+            </div>
+        </div>
+
+        <!-- 最后更新日期 -->
+        <div class="footer-note">
+            <div><i class="far fa-calendar-alt"></i> <span id="updateLabel">最后更新日期</span>: <strong id="updateDate">2025年03月22日</strong></div>
+            <div><i class="fas fa-language"></i> <span id="switchTip">中英双语 · 简洁展示</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- 双语内容配置 (完全匹配要求) ----------
+    const langData = {
+        zh: {
+            fullName: "符芳广",
+            school: "华东政法大学",
+            major: "经济学",
+            email: "chicnumberone@qq.com",
+            location: "中国 · 上海",
+            // 教育经历
+            eduDegree: "华东政法大学 · 本科",
+            researchField: "研究方向：经济现象及促进措施",
+            careerTarget: "职业方向：金融分析师",
+            eduPeriod: "2022 — 2026",
+            // 技能列表 (涵盖python, excel, 四六级证书等)
+            skills: [
+                { name: "Python 编程", icon: "fab fa-python" },
+                { name: "Excel / 办公工具", icon: "fas fa-file-excel" },
+                { name: "CET-6 / 英语六级", icon: "fas fa-language" },
+                { name: "CET-4 / 英语四级", icon: "fas fa-certificate" },
+                { name: "数据分析基础", icon: "fas fa-chart-bar" },
+                { name: "金融基础知识", icon: "fas fa-chart-line" }
+            ],
+            eduTitle: "教育经历",
+            skillsTitle: "技能证书",
+            updateLabel: "最后更新日期",
+            switchTip: "中英双语 · 简洁展示"
+        },
+        en: {
+            fullName: "Fangguang Fu",
+            school: "East China University of Political Science and Law",
+            major: "Economics",
+            email: "chicnumberone@qq.com",
+            location: "Shanghai, China",
+            eduDegree: "ECUPL · Bachelor's Degree",
+            researchField: "Research Focus: Economic Phenomena & Promotion Strategies",
+            careerTarget: "Career Path: Financial Analyst",
+            eduPeriod: "2022 — 2026",
+            skills: [
+                { name: "Python Programming", icon: "fab fa-python" },
+                { name: "Excel / Office Tools", icon: "fas fa-file-excel" },
+                { name: "CET-6 (Advanced)", icon: "fas fa-language" },
+                { name: "CET-4", icon: "fas fa-certificate" },
+                { name: "Data Analysis Fundamentals", icon: "fas fa-chart-bar" },
+                { name: "Financial Knowledge", icon: "fas fa-chart-line" }
+            ],
+            eduTitle: "Education",
+            skillsTitle: "Skills & Certifications",
+            updateLabel: "Last Updated",
+            switchTip: "Bilingual · Clean Design"
+        }
+    };
+
+    let currentLang = "zh";
+
+    // DOM 元素
+    const fullNameEl = document.getElementById("fullName");
+    const schoolNameSpan = document.getElementById("schoolName");
+    const majorNameSpan = document.getElementById("majorName");
+    const contactEmailSpan = document.getElementById("contactEmail");
+    const locationSpan = document.getElementById("location");
+    const eduDegreeEl = document.getElementById("eduDegree");
+    const researchFieldEl = document.getElementById("researchField");
+    const careerTargetEl = document.getElementById("careerTarget");
+    const eduPeriodEl = document.getElementById("eduPeriod");
+    const eduTitleSpan = document.getElementById("eduTitle");
+    const skillsTitleSpan = document.getElementById("skillsTitle");
+    const updateLabelSpan = document.getElementById("updateLabel");
+    const switchTipSpan = document.getElementById("switchTip");
+    const skillsContainer = document.getElementById("skillsList");
+    const updateDateSpan = document.getElementById("updateDate");
+
+    // 渲染技能列表 (带图标)
+    function renderSkills(lang) {
+        const skillsArray = langData[lang].skills;
+        skillsContainer.innerHTML = "";
+        skillsArray.forEach(skill => {
+            const skillDiv = document.createElement("div");
+            skillDiv.className = "skill-item";
+            // 图标
+            const icon = document.createElement("i");
+            icon.className = skill.icon;
+            const textSpan = document.createElement("span");
+            textSpan.textContent = skill.name;
+            skillDiv.appendChild(icon);
+            skillDiv.appendChild(textSpan);
+            skillsContainer.appendChild(skillDiv);
+        });
+    }
+
+    // 更新所有文本内容 (基本信息+教育+技能等)
+    function updateUI(lang) {
+        const data = langData[lang];
+        // 基本信息
+        fullNameEl.textContent = data.fullName;
+        schoolNameSpan.textContent = data.school;
+        majorNameSpan.textContent = data.major;
+        contactEmailSpan.textContent = data.email;
+        locationSpan.textContent = data.location;
+        // 教育经历
+        eduDegreeEl.textContent = data.eduDegree;
+        researchFieldEl.textContent = data.researchField;
+        careerTargetEl.textContent = data.careerTarget;
+        eduPeriodEl.textContent = data.eduPeriod;
+        // 区块标题
+        eduTitleSpan.textContent = data.eduTitle;
+        skillsTitleSpan.textContent = data.skillsTitle;
+        updateLabelSpan.textContent = data.updateLabel;
+        switchTipSpan.textContent = data.switchTip;
+        // 技能渲染 (独立调用)
+        renderSkills(lang);
+        // 更新底部日期 (动态当天日期)
+        setDynamicDate(lang);
+    }
+
+    // 根据语言显示最后更新日期 (年月日格式)
+    function setDynamicDate(lang) {
+        const today = new Date();
+        let formatted = "";
+        if (lang === "zh") {
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            formatted = `${year}年${month}月${day}日`;
+        } else {
+            // 英文格式: March 22, 2026
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            formatted = today.toLocaleDateString('en-US', options);
+        }
+        updateDateSpan.textContent = formatted;
+    }
+
+    // 切换语言主函数
+    function switchLanguage(lang) {
+        if (lang === currentLang) return;
+        currentLang = lang;
+        updateUI(currentLang);
+        // 更新按钮样式
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.getAttribute('data-lang') === lang) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        // 可选: 控制台记录
+        console.log(`语言已切换为: ${lang === "zh" ? "中文" : "English"}`);
+    }
+
+    // 初始化页面 + 事件绑定
+    function init() {
+        // 设置默认中文UI
+        updateUI("zh");
+        // 绑定语言切换按钮
+        const btns = document.querySelectorAll('.lang-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const lang = btn.getAttribute('data-lang');
+                switchLanguage(lang);
+            });
+        });
+        // 保证日期实时更新（每次刷新显示当天）
+        setDynamicDate(currentLang);
+    }
+
+    init();
+</script>
+</body>
+</html>
